@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<title>Labvelle</title>
+<style>.p{fill:#F6F4ED}.r{stroke:#262A2E}@media (prefers-color-scheme:dark){.p{fill:#14171C}.r{stroke:#F6F4ED}}</style>
+<rect class="p" width="1024" height="1024" rx="228"/>
+<g transform="translate(102.4 102.4) scale(3.2)">
+<path class="r" d="M174.07 78.6 L128 52 L62.18 90 L62.18 166 L128 204 L193.82 166 L193.82 112.8" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="199.01" cy="87" r="40" fill="#F29A2E"/>
+<path d="M194.89 57.69 A29.6 29.6 0 0 1 221.01 67.19 A4.8 4.8 0 0 1 213.88 73.62 A20 20 0 0 0 196.23 67.19 A4.8 4.8 0 0 1 194.89 57.69 Z" fill="#F6F4ED"/>
+</g>
+</svg>
