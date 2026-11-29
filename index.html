@@ -55,6 +55,30 @@
   .bald strong { display: inline-block; font: 600 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
                  color: var(--bernstein-tief); border: 1.5px solid currentColor; border-radius: 999px; padding: 9px 16px; }
   .bald p { margin: 16px 0 0; color: var(--leise); }
+
+  /* Abschnitte mit Überschrift (übernommen aus dem Skill-Entwurf, entwuerfe/landing-skill/) */
+  .teil { margin: 88px 0 0; }
+  .teil h2 { font: 600 clamp(26px, 5vw, 34px)/1.2 var(--serif); letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+  .teil > p { color: var(--leise); margin: 10px 0 0; max-width: 34em; text-wrap: pretty; }
+  .karten { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .karten li { background: var(--papier); border: 1px solid color-mix(in srgb, var(--tinte) 14%, transparent);
+               border-radius: 14px; padding: 20px 20px 18px; }
+  .karten strong { display: block; font: 600 30px/1.1 var(--serif); font-variant-numeric: tabular-nums;
+                   color: var(--bernstein-tief); margin-bottom: 8px; white-space: nowrap; }
+  .karten strong small { font-size: 17px; font-weight: 600; }
+  .karten b { display: block; font: 600 19px/1.25 var(--serif); margin-bottom: 6px; }
+  .karten span { display: block; color: var(--leise); font-size: 16px; text-wrap: pretty; }
+  .fragen { margin: 24px 0 0; border-top: 1px solid color-mix(in srgb, var(--tinte) 15%, transparent); }
+  .fragen details { border-bottom: 1px solid color-mix(in srgb, var(--tinte) 15%, transparent); }
+  .fragen summary { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; cursor: pointer;
+                    list-style: none; font: 600 19px/1.3 var(--serif); }
+  .fragen summary::-webkit-details-marker { display: none; }
+  .fragen summary::after { content: "+"; font: 400 24px/1 var(--sans); color: var(--bernstein-tief);
+                           transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+  .fragen details[open] summary::after { transform: rotate(45deg); }
+  .fragen details p { margin: 0 0 18px; color: var(--leise); max-width: 38em; text-wrap: pretty; }
+  @media (prefers-reduced-motion: reduce) { .fragen summary::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -79,12 +103,66 @@
     <li><b data-n="03">Record</b><span>A lab notebook with an audit trail, signatures and encryption – and your iPhone at the fume hood.</span></li>
   </ul>
 
+  <section class="teil" aria-labelledby="messwerte">
+    <h2 id="messwerte">Measured, not promised</h2>
+    <p>From our own test runs in October and November 2026 – including where the model falls short.</p>
+    <ul class="karten">
+      <li><strong>18.7 <small>kcal/mol</small></strong><span>Diels–Alder barrier from separated reactants. High-level references lie
+        near 22–25; the model inherits the underestimate DFT itself has for such reactions.</span></li>
+      <li><strong>0.93 <small>ppm</small></strong><span>Mean <sup>13</sup>C NMR prediction error on spectra the predictor never saw.
+        For <sup>1</sup>H it is 0.10 ppm.</span></li>
+      <li><strong>≈ 6 <small>min</small></strong><span>For a complete Diels–Alder reaction path on an iPad Pro M1. No server
+        involved.</span></li>
+    </ul>
+  </section>
+
   <section class="spruch">
     <blockquote lang="la">Quod scripsi, scripsi.</blockquote>
     <svg viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true">
       <path d="M4 12 C 70 5, 140 4, 205 8 S 300 13, 336 6" fill="none" stroke-width="3.5" stroke-linecap="round"/>
     </svg>
     <p>What's written stays written.</p>
+  </section>
+
+  <section class="teil" aria-labelledby="eigen">
+    <h2 id="eigen">No account. No lock-in.</h2>
+    <ul class="karten">
+      <li><b>Works offline</b><span>Drawing, simulation, reaction paths, NMR prediction and the notebook run without
+        a connection. The model ships inside the app.</span></li>
+      <li><b>Nothing to sign up for</b><span>No account, no tracking. Only short identifiers leave the device – an
+        InChIKey sent to PubChem, for instance – and you can switch that off.</span></li>
+      <li><b>Your data leaves with you</b><span>Export any book as PDF/A for the archive, or in the open .eln format
+        that other lab notebooks read.</span></li>
+    </ul>
+  </section>
+
+  <section class="teil" aria-labelledby="fragen">
+    <h2 id="fragen">Questions</h2>
+    <div class="fragen">
+      <details><summary>Which devices does Labvelle run on?</summary>
+        <p>Mac with Apple silicon (M1 or later) and macOS 15 or later, and iPad with iPadOS 26. iPhone with iOS 26
+          joins as your companion at the bench – lab mode, timers, photos and checkmarks. Drawing and computing stay
+          on Mac and iPad.</p></details>
+      <details><summary>Do I need an internet connection?</summary>
+        <p>No. You only need the network for single lookups, such as a structure from the PDB, a sequence from NCBI,
+          a reference by DOI or a timestamp for a signature.</p></details>
+      <details><summary>Do I need an account?</summary>
+        <p>No. There is no sign-in and no server of our own. Your books are files on your device or in your iCloud
+          Drive.</p></details>
+      <details><summary>How accurate are the calculations?</summary>
+        <p>Labvelle computes with OrbMol, a machine-learned potential trained on millions of quantum-chemical
+          calculations at DFT level. Paths, geometries and the order of magnitude of rates agree with the literature;
+          barriers come out a few kcal/mol low, an error DFT itself has for such reactions.</p></details>
+      <details><summary>Where are the limits?</summary>
+        <p>The model handles closed-shell molecules – when the lowest path runs through radicals, Labvelle says so
+          instead of showing a single step. It computes in the gas phase, and live dynamics is meant for small
+          systems. For published values, recompute: Labvelle exports input files for common quantum-chemistry
+          programs.</p></details>
+      <details><summary>Does Labvelle meet GLP and 21 CFR Part 11?</summary>
+        <p>The technical foundations are there: a sealed audit trail, a lock period with strike-through instead of
+          delete, signatures with meaning and RFC 3161 timestamps. A formal validation package does not exist yet,
+          so your quality assurance decides whether Labvelle fits your lab.</p></details>
+    </div>
   </section>
 
   <section class="bald">
