@@ -14,11 +14,22 @@
 <link rel="canonical" href="https://labvelle.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="zeichen.css">
+<script type="module" src="zeichen.js"></script>
 <style>
   .kopf { padding: 88px 0 24px; text-align: center; }
-  .zeichen { width: 112px; height: 112px; display: block; margin: 0 auto 20px; }
-  .zeichen .ring { stroke: var(--tinte); }
-  .wortmarke { font: 600 clamp(48px, 11vw, 76px)/1 var(--serif); letter-spacing: -.02em; margin: 0; }
+  /* Das Zeichen: ohne JavaScript das SVG, sonst zeichen.js (Glas-Auftritt, logo-glas/). Der Ort ist so hoch wie die
+     Mindesthöhe der Komponente (16rem) und größer als das
+     Zeichen, weil das Glas darüber hinausragt; die negativen Ränder halten den Abstand wie beim SVG allein (132 px). */
+  .zeichen-ort { position: relative; width: min(320px, 100%); height: 256px; margin: -72px auto -52px;
+                 display: grid; place-items: center; }
+  .zeichen-ort > svg { width: 112px; height: 112px; }
+  .zeichen-ort .ring { stroke: var(--tinte); }
+  /* Die Komponente malt eine einfarbige Fläche in Papierfarbe – ihre Ränder laufen ins Raster aus */
+  .zeichen-ort.glas { display: block; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+                      mask-image: radial-gradient(closest-side, #000 62%, transparent); }
+  .wortmarke { font: 600 clamp(48px, 11vw, 76px)/1 var(--serif); letter-spacing: -.02em; margin: 0;
+                position: relative; z-index: 1; } /* über der Zeichenfläche, die bis hierher reicht */
   .titel { font: 400 clamp(22px, 4.6vw, 30px)/1.3 var(--serif); margin: 28px auto 0; max-width: 18em; }
   .titel { text-wrap: balance; }
   .titel em { font-style: italic; color: var(--bernstein-tief); white-space: nowrap; }
@@ -49,11 +60,13 @@
 <body>
 <main>
   <header class="kopf">
-    <svg class="zeichen" viewBox="40 30 210 190" aria-hidden="true">
+    <div id="zeichen" class="zeichen-ort">
+    <svg viewBox="40 30 210 190" aria-hidden="true">
       <path class="ring" d="M174.07 78.6 L128 52 L62.18 90 L62.18 166 L128 204 L193.82 166 L193.82 112.8" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="199.01" cy="87" r="40" fill="#F29A2E"/>
       <path d="M194.89 57.69 A29.6 29.6 0 0 1 221.01 67.19 A4.8 4.8 0 0 1 213.88 73.62 A20 20 0 0 0 196.23 67.19 A4.8 4.8 0 0 1 194.89 57.69 Z" fill="#F6F4ED"/>
     </svg>
+    </div>
     <h1 class="wortmarke">Labvelle</h1>
     <p class="titel">Draw a reaction. <em>Labvelle computes it.</em></p>
     <p class="einleitung">Structures drawn as on paper, lifted into 3D with a tap, reaction paths computed on your own
